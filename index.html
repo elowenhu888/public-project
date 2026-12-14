@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日视频灵感机 🎬</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: linear-gradient(135deg,#fdfbfb,#ebedee);
+         min-height: 100vh; margin: 0; display: flex; align-items: center; justify-content: center; }
+  .card { background: #fff; border-radius: 20px; padding: 36px 32px; max-width: 420px; width: 88%;
+          box-shadow: 0 12px 40px rgba(0,0,0,.12); text-align: center; }
+  h1 { font-size: 24px; margin: 0 0 8px; }
+  p.sub { color: #888; margin: 0 0 24px; font-size: 14px; }
+  #idea { font-size: 18px; line-height: 1.7; min-height: 96px; }
+  #color { display: inline-block; margin-top: 12px; padding: 4px 14px; border-radius: 999px;
+           background: #f3f4f6; font-size: 14px; }
+  button { margin-top: 26px; padding: 12px 34px; font-size: 16px; border: none; border-radius: 999px;
+           background: #111827; color: #fff; cursor: pointer; }
+  button:active { transform: scale(.97); }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🎬 今日视频灵感机</h1>
+  <p class="sub">没灵感？点一下，随机拼一个短视频点子</p>
+  <div id="idea">点下面的按钮开始抽签 👇</div>
+  <div id="color" style="display:none"></div>
+  <br>
+  <button onclick="draw()">抽一个灵感</button>
+</div>
+<script>
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const subjects = ["一只橘猫","穿汉服的女孩","老式绿皮火车","会发光的水母","机器人管家","街头卖糖葫芦的爷爷","云朵上的小房子","深夜便利店店员"];
+const scenes = ["雨后的青石板巷子","雪山脚下的湖边","霓虹闪烁的夜市","夏日蝉鸣的校园林荫道","海边灯塔下","云端之上","老式照相馆里","竹林深处"];
+const moods = ["治愈","怀旧","热血","神秘","搞笑","浪漫","孤独但温暖"];
+const shots = ["一镜到底缓慢推进","FPV 穿越机贴地飞行","固定机位延时摄影","跟拍特写","俯瞰拉升全景","第一人称 POV"];
+const colors = ["樱花粉","雾霾蓝","奶油黄","薄荷绿","落日橙","葡萄紫","珍珠白"];
+function draw() {
+  const s = pick(subjects), sc = pick(scenes), m = pick(moods), sh = pick(shots);
+  document.getElementById('idea').innerHTML =
+    `<b>${s}</b> 出现在 <b>${sc}</b><br>${sh}，氛围${m}。`;
+  const c = document.getElementById('color');
+  c.style.display = 'inline-block';
+  c.textContent = '🍀 今日幸运色：' + pick(colors);
+}
+</script>
+</body>
+</html>
